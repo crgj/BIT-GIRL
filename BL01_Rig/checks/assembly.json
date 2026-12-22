@@ -1,0 +1,61 @@
+{
+  "ends": 6544,
+  "sockets": 120,
+  "frames": {
+    "1": {
+      "min_clearance_mm": 0.21863066363485784,
+      "max_seat_error_mm": 1.169849696719405e-05,
+      "loose_ends": 0
+    },
+    "13": {
+      "min_clearance_mm": 0.21866825247575417,
+      "max_seat_error_mm": 1.5842873366589405e-05,
+      "loose_ends": 0
+    },
+    "25": {
+      "min_clearance_mm": 0.2186540383679687,
+      "max_seat_error_mm": 2.47990214477245e-05,
+      "loose_ends": 0
+    },
+    "37": {
+      "min_clearance_mm": 0.21865554234712548,
+      "max_seat_error_mm": 3.829745811145813e-05,
+      "loose_ends": 0
+    },
+    "49": {
+      "min_clearance_mm": 0.2186319145466018,
+      "max_seat_error_mm": 4.34906461634077e-05,
+      "loose_ends": 0
+    },
+    "61": {
+      "min_clearance_mm": 0.21869755409533864,
+      "max_seat_error_mm": 3.8753056410906206e-05,
+      "loose_ends": 0
+    },
+    "73": {
+      "min_clearance_mm": 0.21864704776102295,
+      "max_seat_error_mm": 2.9977283397208954e-05,
+      "loose_ends": 0
+    },
+    "85": {
+      "min_clearance_mm": 0.21866095641035788,
+      "max_seat_error_mm": 2.116188984102596e-05,
+      "loose_ends": 0
+    },
+    "96": {
+      "min_clearance_mm": 0.21863066363485784,
+      "max_seat_error_mm": 1.169849696719405e-05,
+      "loose_ends": 0
+    }
+  },
+  "before_mm": {
+    "centre": 156.1546173095703,
+    "side": 162.9459686279297,
+    "camber": 6.791351318359375
+  },
+  "after_mm": {
+    "centre": 142.58386194705963,
+    "side": 174.55053329467773,
+    "camber": 31.966671347618103
+  }
+}

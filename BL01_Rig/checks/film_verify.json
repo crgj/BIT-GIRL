@@ -1,0 +1,49 @@
+{
+  "width": 1080,
+  "height": 1350,
+  "avg_frame_rate": "24/1",
+  "codec_name": "h264",
+  "pix_fmt": "yuv420p",
+  "duration": "12.000000",
+  "nb_frames": "288",
+  "decoded": 288,
+  "transition_MAD": [
+    42.977,
+    47.353,
+    22.311,
+    20.185
+  ],
+  "shots": [
+    {
+      "first": 1,
+      "last": 52,
+      "mean_difference": 10.861,
+      "max_difference": 15.446
+    },
+    {
+      "first": 53,
+      "last": 112,
+      "mean_difference": 4.777,
+      "max_difference": 6.786
+    },
+    {
+      "first": 113,
+      "last": 154,
+      "mean_difference": 9.538,
+      "max_difference": 20.651
+    },
+    {
+      "first": 155,
+      "last": 214,
+      "mean_difference": 6.705,
+      "max_difference": 9.782
+    },
+    {
+      "first": 215,
+      "last": 288,
+      "mean_difference": 2.291,
+      "max_difference": 4.575
+    }
+  ],
+  "wide_border_frames": []
+}

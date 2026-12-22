@@ -1,0 +1,15 @@
+**/__pycache__/
+*.pyc
+*.blend[0-9]*
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+.env*
+/参考/
+/BL01_Rig/cache/
+/BL01_Rig/checks/*/
+/BL01_Rig/renders/*/
+/web/checks/v4/live/frames/
+/web/checks/v4/workshop/*.glb
+/地下核心组装车间/tmp/

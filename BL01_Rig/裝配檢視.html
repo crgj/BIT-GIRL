@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白翎　BL-01｜裝配檢視</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#eef1f5;background:#0c131a;font:16px/1.65 "Microsoft JhengHei",sans-serif}
+main{width:min(94%,1750px);margin:auto}header,footer,nav,.bar{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+header{height:84px;border-bottom:1px solid #31404a;color:#adc0cd;font-size:14px}header img{width:110px;filter:brightness(0) invert(1)}
+header a{margin-left:auto}a,button{font:inherit;text-decoration:none;background:none;color:#afc2d0;border:0;padding:0;cursor:pointer}
+a:hover,button:hover{color:white}h1{font-size:30px;margin:0;font-weight:600;letter-spacing:.05em}code{font:16px Consolas,monospace;color:#9cb9d2}
+.bar{margin:20px 0}nav{margin-left:auto;gap:28px}button{border-bottom:2px solid transparent;padding:6px 0}
+button[aria-pressed=true]{color:#fff;border-color:#f47753}
+#stage{background:#dddfe6;position:relative;height:clamp(465px,71vh,1100px);overflow:hidden}
+#stage>*{display:block;width:100%;height:100%;object-fit:contain}
+#set{display:flex!important;align-items:center;justify-content:space-evenly}
+#set a{display:flex;height:100%;flex:0 1 auto;width:34%;justify-content:center}
+#set a:nth-child(2){width:29%}
+#stage img{height:100%;width:100%;object-fit:contain;display:block}
+#stage [hidden]{display:none!important}
+#notes{display:flex;align-items:baseline;gap:24px;padding:14px 0;color:#b9c8d2}
+#notes b{font-size:18px;font-weight:500;color:#fff;white-space:nowrap}
+footer{padding:16px 0 26px;border-top:1px solid #31404a;font-size:14px}
+footer span{margin-left:auto;color:#8da3b3}footer a:first-child{color:#f7f9fb}
+@media(max-width:920px){header{height:63px}header span{display:none}nav{margin:0;gap:20px}#notes{display:block} .bar{gap:8px;margin:12px 0}
+#stage{height:min(70vh,85vw)}#stage:has(#set:not([hidden])){height:61vw}footer span{margin:0}h1{font-size:25px}}
+#details{margin:48px 0 80px}#details h2{font-weight:500;font-size:28px;margin:0}#details p{color:#b5c7d5;margin:4px 0 24px}
+#details h3{margin:32px 0 14px;font-weight:500;font-size:21px}#details h3 code{margin-right:18px}
+#details article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}figure{margin:0}
+figure img,figure svg{display:block;width:100%;aspect-ratio:6/5;object-fit:contain;background:#dddfe6}figcaption{color:#bbcbd6;font-size:14px;margin-top:6px}
+#details summary{cursor:pointer;font-size:18px;list-style:none;border-top:1px solid #334353;padding:16px 0}#details summary:before{content:"＋";color:#8fc6ff;margin-right:10px}
+#details details[open] summary:before{content:"－"}#details details article{margin-bottom:24px}#jump{color:#9acfff}
+@media(max-width:700px){#details article{gap:10px;grid-template-columns:1fr 1fr}#details h2{font-size:22px}}
+#pair{margin-top:28px;padding-top:1px;border-top:1px solid #30404c}#pair h2{font-size:24px;font-weight:500;margin:0}#pair span{font-size:14px;color:#bbcbd6}
+#pair span:last-child{margin-left:auto}#wipe{position:relative;--d:50%;aspect-ratio:3/2;width:min(100%,120vh);margin:auto;overflow:hidden}
+#wipe>img,#wipe input{width:100%;height:100%;position:absolute;inset:0;display:block;margin:0}
+#wipe #master{clip-path:inset(0 calc(100% - var(--d)) 0 0)}#wipe i{position:absolute;left:var(--d);top:0;height:100%;width:2px;background:#18232f}
+#wipe i:after{content:"‹　›";font:700 23px/36px Arial;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:65px;background:#18232f;color:white;text-align:center;border-radius:30px}
+#wipe input{opacity:0;cursor:ew-resize}#wipe:focus-within{outline:2px solid #70b1f7}
+#sample{margin-top:2em}#sample summary{cursor:pointer;border-top:1px solid #334353;padding:15px 0;font-size:18px}
+#sample table{border-collapse:collapse;width:100%;text-align:left;table-layout:fixed}
+#sample th{font-size:14px;font-weight:400;color:#b5c7d5}
+#sample tbody th{font-size:15px;color:#fff}
+#sample :is(th,td){padding:9px 0;border-bottom:1px solid #26323c}
+#sample td{font:16px Consolas,monospace;color:#d9e3eb}
+#sample td i{display:inline-block;vertical-align:middle;width:min(6vw,6em);height:1.6em;margin-right:12px;border:1px solid #ffffff26}
+#sample p{max-width:57em;color:#a9bbc9;font-size:14px}
+@media(max-width:800px){#sample td i{display:block;width:4.6em;margin:0 0 6px}
+#sample td,#sample tbody th,#sample th{font-size:12px}#sample tr>:first-child{width:20%}
+#sample tr>:last-child{width:13%}#sample th{white-space:normal}}
+#mechanics{border-top:1px solid #334353;padding:24px 0}
+#mechanics h2{font-size:24px;font-weight:500;margin:0 0 15px}
+#mechanics .grid{display:grid;gap:18px;grid-template-columns:1fr 1fr .93fr}
+#mechanics .grid figure:nth-child(3){grid-column:3;grid-row:1/3}
+#mechanics .grid figure:last-child{grid-column:1/3}
+#mechanics img{aspect-ratio:1;object-fit:contain}
+#mechanics .grid figure:nth-child(3) img{aspect-ratio:1/2.62;object-fit:cover;object-position:center}
+#mechanics .grid figure:last-child img{aspect-ratio:1.5}
+#mechanics figcaption{font-size:15px}
+#mechanics .grid a:hover img{outline:1px solid #8fc6ff}
+@media(max-width:790px){#mechanics .grid{grid-template-columns:1fr 1fr;gap:10px}
+#mechanics .grid figure:nth-child(3){grid-column:1/3;grid-row:auto}
+#mechanics .grid figure:nth-child(3) img{aspect-ratio:1/1.08;object-fit:contain}
+#mechanics figcaption{font-size:13px}}
+#assembly{border-top:1px solid #334353;padding:20px 0 28px}
+#assembly h2{font-size:24px;font-weight:500;margin:0}
+#assembly .bar{margin:0 0 18px;gap:16px}
+#assembly .bar a{margin-left:auto;font-size:14px}
+#assembly .contour{position:relative;display:block}
+#assembly .contour svg{width:100%;height:100%;position:absolute;inset:0;background:none;display:none;pointer-events:none}
+#assembly.compare .contour svg{display:block}
+#assembly .views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#assembly img{height:auto;transition:outline-color .16s;outline:1px solid transparent}
+#assembly a:hover img{outline-color:#99d2ff}
+#assembly figcaption{font-size:15px}
+@media(max-width:770px){#assembly .views{grid-template-columns:1fr 1fr;gap:12px}#assembly .bar a{margin-left:0}
+#assembly .views figure:nth-child(n+3){grid-column:1/-1}#assembly .bar{gap:8px}#assembly figcaption{font-size:14px}}
+</style>
+<main>
+<header><img src="../设计规范/字樣/帝京理工.svg" alt="帝京理工"><span>數字生命研究所　 /　 仿生界面工程中心</span><a href="../设计规范/白翎-BL01-戰姬設計規範/設計規範.html">定稿圖對照 ↗</a></header>
+<div class="bar"><h1>白翎　裝配檢視</h1><code>BL-01</code>
+<nav aria-label="檢視"><button aria-pressed="true">三視圖</button><button>頭頸</button><button>抬臂</button><button>轉身</button><button>動作測試</button></nav></div>
+<div id="stage">
+<div id="set">
+<a href="renders/正面.png"><img src="renders/正面.png" alt="正面"></a>
+<a href="renders/侧面.png"><img src="renders/侧面.png" alt="右向側面"></a>
+<a href="renders/背面.png"><img src="renders/背面.png" alt="背面"></a>
+</div>
+<a id="single" hidden><img alt=""></a>
+<video hidden src="renders/BL01_动作检查.mp4" controls muted playsinline loop preload="metadata"></video>
+</div>
+<div id="notes" aria-live="polite"><b></b><span></span></div>
+<footer><a href="renders/BL01_彩色三视图.png">三視圖大圖 ↗</a><a href="#assembly">胸廓與接座 ↓</a><a href="#mechanics">骨架與雙手 ↓</a><a href="#pair">彩稿疊圖 ↓</a><a href="#sample">色樣 ↓</a><a id="jump" href="#details">六處材質對照 ↓</a><a href="BL01_白翎.blend" download>Blender 工程 ↓</a><a href="BL01_白翎.fbx" download>FBX ↓</a><a href="renders/BL01_动作检查.mp4">動作短片 ↗</a><a href="README.md">操作說明 ↗</a><span>Blender 5.1　 /　 Cycles　 /　 48 根骨骼</span></footer>
+<section id="assembly">
+<div class="bar"><h2>胸廓與接座</h2><code>BL-01 / V4</code><button id="trace" aria-pressed="false">疊加側面輪廓</button><a href="checks/assembly.json">九組姿態檢查 ↗</a></div>
+<div class="views">
+
+<figure><a class="contour" href="renders/04_肩肘.png"><img src="renders/04_肩肘.png" width="1200" height="1000" alt="V4　正側面"><svg viewBox="0 0 1200 1000" aria-label="橙色虛線為 V3，藍色實線為 V4" role="img"><polyline fill="none" stroke="#c74c14" stroke-width="6" stroke-dasharray="13 9"/><polyline fill="none" stroke="#0074c4" stroke-width="5"/></svg></a><figcaption>V4　正側面</figcaption></figure>
+<figure><a href="renders/13_胸廓.png"><img src="renders/13_胸廓.png" width="1200" height="1000" alt="斜側面　胸廓弧線與肌束走向"></a><figcaption>斜側面　胸廓弧線與肌束走向</figcaption></figure>
+<figure><a href="renders/14_肩壳.png"><img src="renders/14_肩壳.png" width="1200" height="1000" alt="一體式碳纖維肩殼"></a><figcaption>一體式碳纖維肩殼</figcaption></figure>
+<figure><a href="renders/12_接座.png"><img src="renders/12_接座.png" width="1200" height="1000" alt="胸骨接座　壓套與透明護口"></a><figcaption>胸骨接座　壓套與透明護口</figcaption></figure>
+<figure><a href="renders/11_指轴.png"><img src="renders/11_指轴.png" width="1200" height="1000" alt="指關節　側叉、墊片與橫銷"></a><figcaption>指關節　側叉、墊片與橫銷</figcaption></figure>
+</div></section>
+<section id="mechanics"><h2>骨架與雙手　<code>BL-01 / V4</code></h2>
+<div class="grid">
+<figure><a href="renders/07_指链.png"><img src="renders/07_指链.png" alt="右手掌弓與拇指轉軸"></a><figcaption>獨立指根與拇指轉軸</figcaption></figure>
+<figure><a href="renders/10_屈指.png"><img src="renders/10_屈指.png" alt="屈指姿態"></a><figcaption>第 73 幀　屈指與掌心間隙</figcaption></figure>
+<figure><a href="renders/08_脊柱.png"><img src="renders/08_脊柱.png" alt="由頸至骨盆的後視圖"></a><figcaption>煙灰色椎節、軸套和鎖銷</figcaption></figure>
+<figure><a href="renders/09_承力管.png"><img src="renders/09_承力管.png" alt="半透明承力管與內部襯芯"></a><figcaption>半透明承力管　管壁下方可見內襯與限位環</figcaption></figure>
+</div></section>
+<section id="pair">
+<div class="bar"><h2>彩稿與實際渲染</h2><code>BL-01 / V4</code><span>拖動分界線比較</span></div>
+<div id="wipe"><img src="renders/BL01_彩色三视图.png" alt="組裝三視圖">
+<img id="master" src="../设计规范/白翎-BL01-戰姬設計規範/原圖/彩色生成圖.png" alt="手冊原圖">
+<i></i><input aria-label="左側原圖佔比" type="range" min="0" max="100" value="50" oninput="this.parentElement.style.setProperty('--d',this.value+'%')"></div>
+<div class="bar"><span>左　手冊彩稿</span><span>右　V4渲染</span></div>
+</section>
+<details open id="sample"><summary>五處色樣　<code>sRGB</code></summary>
+<table><thead><tr><th>部位</th><th>手冊</th><th>V4</th><th>差值</th></tr></thead><tbody></tbody></table>
+<p>沿用手冊的取樣框。面甲、胸前取正面，其餘取側面。按頭頂到骨盆的高度換算比例，全框取各通道中位數。差值為V4與手冊的 RGB 歐氏距離。高光、遮擋、局部形狀都會影響結果。<a href="checks/colour.json">查看取樣座標與數據 ↗</a></p>
+</details><section id="details"><h2>材質對照　<code>01 — 06</code></h2>
+<p>左圖取自<a href="../设计规范/白翎-BL01-戰姬設計規範/白翎 BL-01｜戰姬設計規範.pdf">《白翎 BL-01｜戰姬設計規範》</a>的彩色定稿，右圖為當前機體渲染。各視圖按部位取景，未作像素配準。</p>
+<div id="parts"></div><a href="#">回到裝配檢視 ↑</a></section>
+</main>
+<script src="checks/colour.js"></script>
+<script src="checks/outline.js"></script>
+<script>
+{
+ const toggle=document.getElementById('trace')
+ const section=document.getElementById('assembly')
+ const caption=section.querySelector('.contour+figcaption')
+ section.querySelectorAll('polyline').forEach((p,i)=>p.setAttribute('points',window.BLContour[i?'V4':'V3'].map(pt=>pt.join(',')).join(' ')))
+ toggle.addEventListener('click',()=>{
+   const show=section.classList.toggle('compare')
+   toggle.setAttribute('aria-pressed',String(show))
+   caption.textContent=show?'V3 橙色虛線　V4 藍色實線':'V4　正側面'
+ })
+}
+</script>
+<script>
+const modes=[
+ ['正面、側面、背面','同一套骨架的正交渲染。點選任一視圖可開啟原尺寸圖片。'],
+ ['頭頸接合','高密度頭部嵌入頸座。承圈、光導和端唇隨頸骨運動。','头部'],
+ ['左臂抬起','第 25 幀。左鎖骨帶動肩部，前臂屈曲，頭頸和胸腔分段轉向。','抬臂'],
+ ['右臂前伸','第 49 幀。腰部與胸腔向右轉，右肘彎曲，前臂前伸，手指輕收。','转身'],
+ ['動作檢查','固定機位，時長 4 秒。左右抬臂後，低頭並屈起雙肘，十指自然內收，最後回到靜止位。']
+]
+const $=s=>document.querySelector(s),video=$('video')
+function colour(value){return value?'<td><i style="background:'+value+'"></i>'+value+'</td>':'<td>—</td>'}
+if(window.BLColour){
+  $('#sample tbody').innerHTML=window.BLColour.map(r=>'<tr><th scope="row">'+r.part+'</th>'+colour(r.ref)+colour(r.latest)+'<td>'+r.distance.toFixed(2)+'</td></tr>').join('')
+}else $('#sample').hidden=true
+const tabs=[...document.querySelectorAll('nav button')]
+function show(i){
+ tabs.forEach((button,n)=>button.setAttribute('aria-pressed',n===i))
+ const [title,note,photo]=modes[i]
+ $('#set').hidden=i!==0
+ $('#single').hidden=!photo
+ video.hidden=i!==4
+ if(photo){
+   const path='renders/'+photo+'.png'
+   $('#single').href=path;$('#single img').src=path;$('#single img').alt=title
+ }
+ if(video.hidden)video.pause()
+ else video.play().catch(()=>{})
+ $('#notes b').textContent=title;$('#notes span').textContent=note
+}
+tabs.forEach((tab,i)=>tab.onclick=()=>show(i))
+show(0)
+const studies=[
+ ['面甲與枕架','面甲',[591,6,336,280]],
+ ['胸骨與肌束','肌束',[119,292,360,300]],
+ ['頸背與脊柱','颈背',[1035,148,420,350]],
+ ['肩肘與管路','肩肘',[551,308,372,310]],
+ ['骨盆與收束','骨盆',[107,574,384,320]],
+ ['腕部與手指','手腕',[581,755,324,270]]]
+function plate(rect,name,caption){
+ const path='../设计规范/白翎-BL01-戰姬設計規範/原圖/'+name+'.png'
+ return '<figure><a href="'+path+'"><svg role="img" aria-label="'+caption+'" viewBox="'+rect.join(' ')+'"><image href="'+path+'" width="1536" height="1024"/></svg></a><figcaption>'+caption+'</figcaption></figure>'
+}
+$('#parts').innerHTML=studies.map(([name,tag,box],i)=>{
+ const id='0'+(i+1),path='renders/'+id+'_'+tag+'.png'
+ return '<details open><summary>'+id+'　'+name+'</summary><article>'+plate(box,'彩色生成圖','手冊彩稿')+'<figure><a href="'+path+'"><img src="'+path+'" alt="'+name+'渲染"></a><figcaption>V4渲染</figcaption></figure></article></details>'
+}).join('')
+</script>
+</html>

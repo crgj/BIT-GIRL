@@ -1,0 +1,25 @@
+{
+ "name": "dit-bl01-assembly",
+ "private": true,
+ "version": "1.0.0",
+ "type": "module",
+ "scripts": {
+  "build": "node tools/build.mjs && node tools/build-performance.mjs",
+  "start": "node tools/serve.mjs",
+  "test": "node --test tests/*.test.mjs",
+  "check": "node tools/check-performance.mjs",
+  "check:dance": "node tools/check-paths.mjs && node tools/check-dance.mjs",
+  "check:workshop": "node tools/check.mjs",
+  "verify:rig": "node tools/verify-migration.mjs"
+ },
+ "dependencies": {
+  "three": "0.181.2"
+ },
+ "devDependencies": {
+  "esbuild": "0.25.12",
+  "gltf-validator": "2.0.0-dev.3.10",
+  "meshoptimizer": "0.25.0",
+  "playwright-core": "1.56.1",
+  "sharp": "0.34.5"
+ }
+}

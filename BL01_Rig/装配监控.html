@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>白翎 BL-01　多视角动作</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.65 'Microsoft YaHei',sans-serif;margin:0 auto;width:min(94%,1660px);color:#e9eff5;background:#0c131a}
+header,footer,aside div{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:18px 0}
+header{border-bottom:1px solid #30404c}header img{width:110px;filter:brightness(0) invert(1)}
+time,small,a{color:#aac2da;text-decoration:none}a:hover{color:white}#clock{margin-left:auto}#clock:before{content:'●';color:#74dfc6;margin-right:10px}
+main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);gap:4vw;align-items:center;padding:28px 0}
+h1{font-size:30px;letter-spacing:1px;margin:0}h2{font-size:19px;font-weight:500;min-height:70px;margin:22px 0}
+#view{display:flex;min-width:0;overflow:hidden;background:#c7c8ca;height:70vh;justify-content:center}#view img{flex:1 1 0;width:0;height:100%;min-width:0;object-fit:contain}
+ul,ol{margin:0;padding:0;list-style:none}li{padding:8px 0;color:#8ca0b4;border-bottom:1px solid #2a3946}
+li.done{color:#e0edf8}li.active{color:#86caff}ol li{display:flex;gap:14px;font-size:14px}ol{max-height:23vh;overflow:auto}
+b{font:15px Consolas;display:inline-block;width:40px}footer{border-top:1px solid #30404c}small{font:14px Consolas}small:last-child{margin-left:auto}
+@media(max-width:850px){main{display:block}#view{height:50vh}aside{margin-top:18px}header span{display:none}}
+#cinema{min-width:0}
+#cinema video{display:block;width:100%;height:min(75vh,1050px);background:#080d12;object-fit:contain}
+[hidden],#angles[hidden],#view[hidden]{display:none}
+#angles{margin:8px auto 15px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#angles button{background:none;border:1px solid #334653;cursor:pointer;color:#b9cddc;font:15px 'Microsoft YaHei',sans-serif;padding:8px 16px}
+#angles button:hover,#angles button[aria-current=true]{background:#e1eaf0;color:#0d1a25}
+#cinema .links{display:flex;gap:22px;justify-content:center;font-size:14px;padding-top:12px;flex-wrap:wrap}
+@media(max-width:850px){#cinema video{height:min(66vh,113vw)}#angles button{font-size:14px;padding:6px 11px}h2{font-size:17px;min-height:auto}}
+</style><header><img src="../设计规范/字樣/帝京理工.svg" alt="帝京理工"><span>数字生命研究所　 /　 白翎 BL-01</span><time id="clock"></time></header>
+<main><section hidden id="cinema"><video controls muted playsinline loop preload="metadata" aria-label="白翎 BL-01 多视角动作" poster="../web/assets/v4/cue0.webp"></video><div class="links"><a href="renders/BL01_多视角动作.mp4" download>下载 MP4 ↓</a><a href="BL01_多视角动作.blend" download>下载 Blender 动画工程 ↓</a></div></section><a id="view" href="裝配檢視.html"></a><aside><h1>白翎　多视角动作片</h1><h2></h2><nav hidden id="angles" aria-label="选择镜头"></nav><ul></ul><div>进度记录<small id="count"></small></div><ol></ol></aside></main>
+<footer><a href="裝配檢視.html">装配检视 ↗</a><a href="../设计规范/白翎-BL01-戰姬設計規範/白翎 BL-01｜戰姬設計規範.pdf">设计规范 ↗</a><a href="../设计规范/白翎-BL01-戰姬設計規範/設計規範.html">定稿对照 ↗</a><a href="renders/BL01_动作检查.mp4">动作短片 ↗</a></footer>
+<script>
+const stages=['检查 V4 装配','编排角色动作','检视五个机位','渲染多视角画面','合成与播放验证','交付短片']
+const $=q=>document.querySelector(q)
+let shots=[]
+const player=$('#cinema video'), angles=$('#angles')
+function installShots(times){
+ shots=times
+ angles.replaceChildren()
+ for(const [seconds,label] of shots){
+ const button=document.createElement('button')
+ button.textContent=label
+ button.onclick=()=>{player.currentTime=seconds;player.play().catch(()=>{})}
+ angles.appendChild(button)
+ }
+}
+player.ontimeupdate=()=>{
+ const active=shots.findLastIndex(([time])=>player.currentTime+.0005>=time)
+ Array.from(angles.children).forEach((b,i)=>b.setAttribute('aria-current',i===active))
+}
+let last=''
+function paint(){
+ const {stage,events,preview}=window.BLStatus
+ const {movie}=window.BLStatus
+ const complete=stage===6 && !!movie
+ if(complete && !player.hasAttribute('src')){
+   installShots(movie.shots)
+   player.src=movie.url
+   document.querySelector('footer a:last-child').href=player.src
+   player.play().catch(()=>{})
+ }
+ if(!complete && player.hasAttribute('src')){player.pause();player.removeAttribute('src');player.load();document.querySelector('footer a:last-child').href='renders/BL01_动作检查.mp4'}
+ $('#cinema').hidden=angles.hidden=!complete
+ $('#view').hidden=$('ul').hidden=complete
+ $('#clock').textContent=(stage===6?'已完成 · ':'5 秒刷新 · ')+new Date().toLocaleTimeString()
+ if(last===events[0].join())return
+ last=events[0].join()
+ $('h2').textContent=events[0][1]
+ $('#count').textContent=stage+' / 6'
+ $('ul').innerHTML=stages.map((t,i)=>'<li class="'+(i<stage?'done':i===stage?'active':'')+'"><b>'+(i<stage?'✓':i===stage?'▶':'0'+(i+1))+'</b>'+t+'</li>').join('')
+ $('ol').innerHTML=events.map(([t,m])=>'<li><time>'+t+'</time>'+m+'</li>').join('')
+ $('#view').innerHTML=preview.split('|').map(s=>'<img alt="装配预览" src="'+s+'?v='+Date.now()+'">').join('')
+}
+function tick(){const script=document.createElement('script');script.src='checks/status.js?v='+Date.now();script.onload=()=>{paint();script.remove()};document.body.appendChild(script)}
+tick();setInterval(tick,5000)
+</script></html>

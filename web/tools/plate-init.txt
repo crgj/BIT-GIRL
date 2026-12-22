@@ -1,0 +1,24 @@
+import {configurePlate,shots} from './plates.js'
+robot.ready.then(()=>{
+const plate=Number(new URLSearchParams(location.search).get('plate'))
+if(shots[plate]){
+ transition=null
+ configurePlate(plate,cam,controls,s,renderer)
+ // Freeze simulated time and the flowing shader to make comparisons reproducible.
+ s.rawGrade=new URLSearchParams(location.search).has("rawGrade")
+ s.t=1.375
+ M.flow.value=3.125;M.strength.value=.79
+ light(s.light/100);updateLab(s);table.update(s,updateArm(s));robot.update(s)
+ for(const o of walls)o.visible=o.userData.wall(cam.position)
+ let counter=0
+ function capture(){
+   render(cam.position.distanceTo(controls.target),s)
+   if(++counter<4)requestAnimationFrame(capture)
+   else{
+     $('#loading').hidden=true
+     document.body.dataset.frozen='yes'
+   }
+ }
+ requestAnimationFrame(capture)
+}else requestAnimationFrame(tick)
+})

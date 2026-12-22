@@ -1,0 +1,4 @@
+node_modules/
+checks/s*.tmp.png
+*.zip
+__pycache__/
