@@ -1,0 +1,70 @@
+[
+  {
+    "id": "M01",
+    "name": "霜白平織",
+    "en": "Polar weave",
+    "repeat_mm": 32,
+    "metallic": 0,
+    "height_mm": 0.336231,
+    "height_midlevel": 0.074376,
+    "extra": [],
+    "resolution": 2048
+  },
+  {
+    "id": "M02",
+    "name": "石墨針織",
+    "en": "Graphite knit",
+    "repeat_mm": 32,
+    "metallic": 0,
+    "height_mm": 0.416574,
+    "height_midlevel": 0.095076,
+    "extra": [],
+    "resolution": 2048
+  },
+  {
+    "id": "M03",
+    "name": "錯列透孔",
+    "en": "Vent mesh",
+    "repeat_mm": 48,
+    "metallic": 0,
+    "height_mm": 0.556153,
+    "height_midlevel": 0.019048,
+    "extra": [
+      "Opacity"
+    ],
+    "resolution": 2048
+  },
+  {
+    "id": "M04",
+    "name": "等高壓紋",
+    "en": "Contour relief",
+    "repeat_mm": 84,
+    "metallic": 0,
+    "height_mm": 0.307269,
+    "height_midlevel": 0.057682,
+    "extra": [],
+    "resolution": 2048
+  },
+  {
+    "id": "M05",
+    "name": "冷鈦拉絲",
+    "en": "Satin titanium",
+    "repeat_mm": 65,
+    "metallic": 1,
+    "height_mm": 0.057514,
+    "height_midlevel": 0.497102,
+    "extra": [],
+    "resolution": 2048
+  },
+  {
+    "id": "M06",
+    "name": "霧白陶層",
+    "en": "Pearl ceramic",
+    "repeat_mm": 24,
+    "metallic": 0,
+    "height_mm": 0.028016,
+    "height_midlevel": 0.524413,
+    "extra": [],
+    "resolution": 2048
+  }
+]

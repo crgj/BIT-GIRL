@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>帝京理工｜控制台與字型試排</title>
+<link rel="stylesheet" href="console.css">
+<body>
+<header>
+  <div class="brand"><img src="../標誌/帝京理工-徽記-反白.svg" width="36" height="36" alt=""><div><strong>帝京理工</strong><small>DJIT / SYSTEMS</small></div></div>
+  <nav aria-label="切換工作區">
+    <button aria-pressed="true" data-page="lab">材料實驗室</button>
+    <button aria-pressed="false" data-page="heavy">核心組裝廠</button>
+    <button aria-pressed="false" data-page="type">字型試排</button>
+  </nav>
+  <span class="flag">模擬模式 <b>SIM</b></span>
+</header>
+<main>
+  <section id="station">
+    <div class="heading">
+      <div class="unit"><img id="emblem" src="../標誌/帝京實驗室-徽記-反白.svg" alt="" width="39" height="39"><h1 id="name">帝京實驗室</h1><small id="location">B2 · L07 / MATERIALS LAB</small></div>
+      <button id="reset" class="ghost"><img class="icon" src="圖示/reset.svg" alt="">重設參數</button>
+    </div>
+    <div class="panels">
+      <div class="diagram">
+        <div class="cap"><span id="model">CX-07</span><span id="stage">待命</span></div>
+        <div class="scope"><img src="核心剖面.svg" alt="磁軸承對中示意圖"></div>
+        <div class="cap"><span id="axis">AXIS &nbsp; XY</span><span id="percent">00%</span></div>
+      </div>
+      <div class="settings">
+        <div><h2 id="test">磁軸承校準</h2><small id="english">BEARING CALIBRATION</small></div>
+        <dl>
+          <div><dt>試件編號 <small>SAMPLE</small></dt><dd id="sample">DJ-07-042</dd></div>
+          <div><dt id="measure">軸心偏移 <small>OFFSET</small></dt><dd id="offset">0.08 mm</dd></div>
+          <div><dt>試件溫度 <small>TEMP</small></dt><dd id="temperature">22.4 °C</dd></div>
+        </dl>
+        <div class="opt"><label><input type="checkbox" id="fault">模擬偏差</label><label><input checked type="checkbox" id="logging">寫入測試紀錄</label></div>
+        <div>
+          <progress value="0" max="100" aria-label="測試進度"></progress>
+          <div class="actions">
+            <button id="stop" class="secondary" disabled><span>中止測試</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3L22 21H2L12 3M12 10V15M12 17V19"/></svg></button>
+            <button id="start" class="primary"><span>開始校準</span><img class="icon" src="圖示/right.svg" alt=""></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stream"><span id="status" role="status">待命。請開始校準。</span><button class="ghost" id="log" aria-expanded="false" aria-controls="records"><img class="icon" src="圖示/files.svg" alt="">測試紀錄 <b id="count">00</b></button></div>
+    <ol id="records" hidden><li>尚無紀錄</li></ol>
+  </section>
+  <section id="type" hidden>
+    <div class="heading"><div class="unit"><h1>帝京標題體</h1><small>DIJING DISPLAY TC / 600</small></div><button class="ghost" id="reverse">切換反白</button></div>
+    <div id="specimen"><div id="sampleText"></div></div>
+    <div class="tools">
+      <label>輸入中英文<textarea rows="3" maxlength="120" id="copy" spellcheck="false">帝京理工
+DJIT  01</textarea></label>
+      <div class="range"><label for="size">字級 <output id="number">96 px</output></label><input type="range" min="20" max="160" value="96" id="size">
+        <div class="presets"><button>帝京理工</button><button>帝京實驗室</button><button>帝京重工</button><button>0O 1Il 5S 8B</button></div>
+      </div>
+    </div>
+    <div class="alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789  /  B2-L07  /  H04-CX07</div>
+  </section>
+</main>
+<footer><span>DJIT &nbsp; / &nbsp; DESIGN STUDY &nbsp; 01</span><span>概念介面　數據為虛構，紀錄僅存於本頁。</span></footer>
+<script src="console.js"></script>
+</body>
+</html>

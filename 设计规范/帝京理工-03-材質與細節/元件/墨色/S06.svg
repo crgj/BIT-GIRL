@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240" role="img">
+<title>S06 · 導光條 · 墨色</title>
+<rect x="49" y="49" width="498" height="12" fill="#0B1017"/>
+<circle cx="49.0" cy="55" r="3" fill="none" stroke="#0B1017" stroke-width="6"/>
+<circle cx="547.0" cy="55" r="3" fill="none" stroke="#0B1017" stroke-width="6"/>
+<rect x="49" y="111" width="242" height="12" fill="#0B1017"/>
+<circle cx="49.0" cy="117" r="3" fill="none" stroke="#0B1017" stroke-width="6"/>
+<circle cx="291.0" cy="117" r="3" fill="none" stroke="#0B1017" stroke-width="6"/>
+<rect x="305" y="111" width="242" height="12" fill="#0B1017"/>
+<circle cx="305.0" cy="117" r="3" fill="none" stroke="#0B1017" stroke-width="6"/>
+<circle cx="547.0" cy="117" r="3" fill="none" stroke="#0B1017" stroke-width="6"/>
+<rect x="49" y="173" width="156.66667" height="12" fill="#0B1017"/>
+<circle cx="49.0" cy="179" r="3" fill="none" stroke="#0B1017" stroke-width="6"/>
+<circle cx="205.66666666666666" cy="179" r="3" fill="none" stroke="#0B1017" stroke-width="6"/>
+<rect x="219.66667" y="173" width="156.66667" height="12" fill="#0B1017"/>
+<circle cx="219.66666666666666" cy="179" r="3" fill="none" stroke="#0B1017" stroke-width="6"/>
+<circle cx="376.3333333333333" cy="179" r="3" fill="none" stroke="#0B1017" stroke-width="6"/>
+<rect x="390.33333" y="173" width="156.66667" height="12" fill="#0B1017"/>
+<circle cx="390.3333333333333" cy="179" r="3" fill="none" stroke="#0B1017" stroke-width="6"/>
+<circle cx="547.0" cy="179" r="3" fill="none" stroke="#0B1017" stroke-width="6"/>
+<rect x="13" y="37" width="2" height="166" fill="#0B1017"/>
+<rect x="585" y="37" width="2" height="166" fill="#0B1017"/>
+</svg>

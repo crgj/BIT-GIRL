@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白翎 BL-01　戰姬設計規範｜帝京理工大學</title>
+<link rel="stylesheet" href="規範.css">
+<script src="讀圖資料.js" defer></script>
+<script src="對照.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../帝京理工-03-材質與細節/圖錄.html">
+    <img alt="" src="../帝京理工-03-材質與細節/校徽/圖形-夜光.svg">
+    <span>帝京理工大學<span class="lab">數位生命研究所</span></span>
+  </a>
+  <nav aria-label="章節"><a href="#form">三視圖</a><a href="#parts">構造</a><a href="#finish">材質</a><a href="#id">標識</a><button id="print">列印規範</button></nav>
+</header>
+<main>
+<section class="hero" id="form">
+  <div class="mainview">
+    <div id="frame">
+      <div class="flank" id="lineFocus"></div>
+      <div id="pair" style="--split:50%">
+        <svg class="art colour" viewBox="0 0 1536 1024" aria-label="白翎彩色生成圖" role="img"><image href="原圖/彩色生成圖.png" width="1536" height="1024"/></svg>
+        <svg class="art wire" viewBox="0 0 1536 1024" aria-label="白翎白模網格線稿" role="img"><image href="原圖/白模網格.png" width="1536" height="1024"/></svg>
+        <svg id="ruler" class="art" viewBox="0 0 1536 1024" aria-hidden="true" hidden></svg>
+        <div id="rule"><span>‹　›</span></div>
+        <input type="range" id="split" aria-label="左側線稿所佔百分比" min="0" max="100" value="50">
+      </div>
+      <div class="flank" id="colorFocus"></div>
+    </div>
+    <div class="toolbar">
+      <div class="choices" id="mode" role="group" aria-label="顯示圖層">
+        <button data-pos="100">線稿</button><button data-pos="50" aria-pressed="true">對照</button><button data-pos="0">彩圖</button>
+      </div>
+      <span class="hint" id="hint">左右拖動分界線</span>
+      <button id="guides" aria-pressed="false">比例線</button>
+    </div>
+  </div>
+  <div class="aside">
+    <div class="print-only printLogo"><img alt="帝京理工大學" src="../帝京理工-03-材質與細節/校徽/橫式-冰藍.svg"><span>數位生命研究所</span></div>
+    <div class="kicker"><span class="en">FORM</span><span>戰姬設計規範</span></div>
+    <h1><span class="en">BL-01</span>白翎</h1>
+    <div class="choices views" id="views" role="group" aria-label="視角">
+      <button aria-pressed="true">三視圖</button><button>正面</button><button>側面</button><button>背面</button>
+    </div>
+    <div class="brief" aria-live="polite">
+      <h2 id="viewTitle">白模概念定稿</h2>
+      <p id="viewBody">閉眼面甲、開放式枕架與分節脊柱構成主輪廓。建模依網格線稿定形，材質依彩圖區分肌束、硬殼與管路。</p>
+    </div>
+    <div class="print-only printIntro"><h2>白模概念定稿</h2><p>正面、朝右側面、背面依序排列。先用網格線稿核對閉眼面甲、開放式枕架與分節脊柱，再用彩圖比對肌束分流、外殼反射與管路透光。</p></div>
+    <div class="facts">
+      <div><span>顱頂至下頜</span><b id="head"></b></div>
+      <div><span>顱頂至骨盆底</span><b id="torso"></b></div>
+      <p>正面投影以顱弓頂點為起點，止於骨盆底，不含下垂指尖。網格線只示意曲面走向。</p>
+      <p class="print-only" id="baseline"></p>
+    </div>
+    <div class="downloads">
+      <a href="原圖/白模網格.png" download="BL-01_白模網格.png">線稿原圖 ↓</a>
+      <a href="原圖/彩色生成圖.png" download="BL-01_彩色生成圖.png">彩圖原圖 ↓</a>
+    </div>
+  </div>
+</section>
+<section id="parts" class="light block">
+  <div class="title"><h2>構造對照<span class="print-only">　頭部與軀幹</span></h2><span class="en">01　/　STRUCTURE</span></div>
+  <div class="partTabs" id="tabs" role="group" aria-label="局部選擇"></div>
+  <div id="study" class="study" aria-live="polite"></div>
+</section>
+<section id="finish" class="block">
+  <div class="title"><h2>材質與色樣</h2><span class="en">02　/　MATERIALS</span></div>
+  <div id="samples"></div>
+  <p class="note">承力件採深色斜紋碳纖維，管夾與導絲橋採乳白透光聚合物。藍色集中在液路與鄰近透光件，機體不外露金屬。<br>色樣取自彩圖白框內的 RGB 中位數，包含場景照明。調材質時先比對明暗、透光與反射，勿將取樣值直接當作無光照底色。</p>
+</section>
+<section id="id" class="light block">
+  <div class="title"><h2>機體標識</h2><span class="en">03　/　IDENTITY</span></div>
+  <div class="marks">
+    <article>
+      <div class="sign"><div id="temple"></div><img src="../../地下核心组装车间/08_机体标识/头侧_墨色_BL-01.svg" alt="墨色縱排標識"></div>
+      <h3>顳側　墨色縱排</h3>
+      <p>置於眉尾外側的珠白面甲，校徽在上，機號在下。避開眉線、面甲接縫與圓形耳軸。</p>
+      <a href="../../地下核心组装车间/08_机体标识/头侧_墨色_BL-01.svg" download>取用頭側 SVG ↓</a>
+    </article>
+    <article>
+      <div class="sign dark"><div id="shoulder"></div><img src="../../地下核心组装车间/08_机体标识/肩部_反白_BL-01.svg" alt="反白橫排標識"></div>
+      <h3>肩殼　反白橫排</h3>
+      <p>置於深色肩殼上段，校徽在左，機號在右。沿曲面貼合，避開外框與固定件。</p>
+      <a href="../../地下核心组装车间/08_机体标识/肩部_反白_BL-01.svg" download>取用肩部 SVG ↓</a>
+    </article>
+  </div>
+  <p class="note">彩圖用於核對位置與大小。實際輸出採用轉曲原稿。BL-01 是機體編號，B4-01 是工位編號。</p>
+</section>
+<section id="archive" class="block">
+  <div class="title"><h2>三視圖原稿</h2><span class="en">04　/　MASTERS</span></div>
+  <div class="masters">
+  <figure><a href="原圖/白模網格.png"><img src="原圖/白模網格.png" alt="白翎白模三視圖"></a><figcaption>白模概念定稿<span>1536 × 1024　PNG</span></figcaption></figure>
+  <figure><a href="原圖/彩色生成圖.png"><img src="原圖/彩色生成圖.png" alt="白翎彩色三視圖"></a><figcaption>彩色生成參考<span>1536 × 1024　PNG</span></figcaption></figure>
+  </div>
+  <p class="note">兩圖共用原始畫布座標。局部差異以白模輪廓為準，保留彩圖的纖絲散邊、反射與透明層次。三視圖收於骨盆底，未定義下肢。</p>
+</section>
+</main>
+<footer><a href="../帝京理工-03-材質與細節/圖錄.html">← 校徽與材質圖錄</a><a href="規範說明.md">規範說明</a><a href="白翎 BL-01｜戰姬設計規範.pdf">四頁規範 PDF</a><a href="#form">返回三視圖 ↑</a></footer>
+</body>
+</html>

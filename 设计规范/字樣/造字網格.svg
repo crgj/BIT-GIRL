@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-75 -40 1380 1380" width="1380" height="1380">
+<title>字面 1230 × 1300 · 100 單位一格 · 隱藏 guides 再匯出</title>
+<g id="guides" fill="none" stroke-width="2">
+<rect x="0" y="0" width="1230" height="100" fill="#edf2f7"/>
+<rect x="0" y="200" width="1230" height="100" fill="#edf2f7"/>
+<rect x="0" y="400" width="1230" height="100" fill="#edf2f7"/>
+<rect x="0" y="600" width="1230" height="100" fill="#edf2f7"/>
+<rect x="0" y="800" width="1230" height="100" fill="#edf2f7"/>
+<rect x="0" y="1000" width="1230" height="100" fill="#edf2f7"/>
+<rect x="0" y="1200" width="1230" height="100" fill="#edf2f7"/>
+<path stroke="#d5dee7" d="M0 100h1230 M100 0v1300"/>
+<path stroke="#d5dee7" d="M0 200h1230 M200 0v1300"/>
+<path stroke="#d5dee7" d="M0 300h1230 M300 0v1300"/>
+<path stroke="#d5dee7" d="M0 400h1230 M400 0v1300"/>
+<path stroke="#d5dee7" d="M0 500h1230 M500 0v1300"/>
+<path stroke="#d5dee7" d="M0 600h1230 M600 0v1300"/>
+<path stroke="#d5dee7" d="M0 700h1230 M700 0v1300"/>
+<path stroke="#d5dee7" d="M0 800h1230 M800 0v1300"/>
+<path stroke="#d5dee7" d="M0 900h1230 M900 0v1300"/>
+<path stroke="#d5dee7" d="M0 1000h1230 M1000 0v1300"/>
+<path stroke="#d5dee7" d="M0 1100h1230 M1100 0v1300"/>
+<path stroke="#d5dee7" d="M0 1200h1230 M1200 0v1300"/>
+<rect x="0" y="0" width="1230" height="1300" stroke="#194fbc"/>
+<path d="M615 0v1300 M0 650h1230" stroke="#e25422" stroke-dasharray="12 8"/>
+</g><g id="glyph" fill="#101318"></g></svg>

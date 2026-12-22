@@ -1,0 +1,170 @@
+[
+  {
+    "code": "D01",
+    "title": "光學模組",
+    "group": "機身銘牌",
+    "width": 600,
+    "height": 200
+  },
+  {
+    "code": "D02",
+    "title": "光電實驗室",
+    "group": "機身銘牌",
+    "width": 600,
+    "height": 200
+  },
+  {
+    "code": "D03",
+    "title": "接點編號",
+    "group": "機身銘牌",
+    "width": 600,
+    "height": 200
+  },
+  {
+    "code": "D04",
+    "title": "設備批號",
+    "group": "機身銘牌",
+    "width": 600,
+    "height": 200
+  },
+  {
+    "code": "D05",
+    "title": "纖維織標",
+    "group": "機身銘牌",
+    "width": 600,
+    "height": 200
+  },
+  {
+    "code": "D06",
+    "title": "表面規格",
+    "group": "機身銘牌",
+    "width": 600,
+    "height": 200
+  },
+  {
+    "code": "K01",
+    "title": "光軸中心",
+    "group": "定位標記",
+    "width": 300,
+    "height": 300
+  },
+  {
+    "code": "K02",
+    "title": "旋向刻度",
+    "group": "定位標記",
+    "width": 300,
+    "height": 300
+  },
+  {
+    "code": "K03",
+    "title": "鎖定位置",
+    "group": "定位標記",
+    "width": 300,
+    "height": 300
+  },
+  {
+    "code": "K04",
+    "title": "四角基準",
+    "group": "定位標記",
+    "width": 300,
+    "height": 300
+  },
+  {
+    "code": "K05",
+    "title": "接點矩陣",
+    "group": "定位標記",
+    "width": 300,
+    "height": 300
+  },
+  {
+    "code": "K06",
+    "title": "光路切換",
+    "group": "定位標記",
+    "width": 300,
+    "height": 300
+  },
+  {
+    "code": "S01",
+    "title": "等高環紋",
+    "group": "結構紋樣",
+    "width": 600,
+    "height": 240
+  },
+  {
+    "code": "S02",
+    "title": "漸密透孔",
+    "group": "結構紋樣",
+    "width": 600,
+    "height": 240
+  },
+  {
+    "code": "S03",
+    "title": "分流接縫",
+    "group": "結構紋樣",
+    "width": 600,
+    "height": 240
+  },
+  {
+    "code": "S04",
+    "title": "折返槽",
+    "group": "結構紋樣",
+    "width": 600,
+    "height": 240
+  },
+  {
+    "code": "S05",
+    "title": "交錯織邊",
+    "group": "結構紋樣",
+    "width": 600,
+    "height": 240
+  },
+  {
+    "code": "S06",
+    "title": "導光條",
+    "group": "結構紋樣",
+    "width": 600,
+    "height": 240
+  },
+  {
+    "code": "T01",
+    "title": "光學標題",
+    "group": "版面元素",
+    "width": 600,
+    "height": 200
+  },
+  {
+    "code": "T02",
+    "title": "實驗室索引",
+    "group": "版面元素",
+    "width": 600,
+    "height": 200
+  },
+  {
+    "code": "T03",
+    "title": "製程側標",
+    "group": "版面元素",
+    "width": 600,
+    "height": 200
+  },
+  {
+    "code": "T04",
+    "title": "微型規格欄",
+    "group": "版面元素",
+    "width": 600,
+    "height": 200
+  },
+  {
+    "code": "T05",
+    "title": "分級標尺",
+    "group": "版面元素",
+    "width": 600,
+    "height": 200
+  },
+  {
+    "code": "T06",
+    "title": "頁角座標",
+    "group": "版面元素",
+    "width": 600,
+    "height": 200
+  }
+]

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300" role="img">
+<title>K05 · 接點矩陣 · 反白</title>
+<circle cx="54" cy="102" r="12" fill="none" stroke="#F5F8FA" stroke-width="3"/>
+<circle cx="54" cy="150" r="12" fill="none" stroke="#F5F8FA" stroke-width="6"/>
+<circle cx="54" cy="198" r="12" fill="none" stroke="#F5F8FA" stroke-width="3"/>
+<circle cx="102" cy="54" r="12" fill="none" stroke="#F5F8FA" stroke-width="3"/>
+<circle cx="102" cy="102" r="12" fill="none" stroke="#F5F8FA" stroke-width="3"/>
+<circle cx="102" cy="150" r="12" fill="none" stroke="#F5F8FA" stroke-width="6"/>
+<circle cx="102" cy="198" r="12" fill="none" stroke="#F5F8FA" stroke-width="3"/>
+<circle cx="102" cy="246" r="12" fill="none" stroke="#F5F8FA" stroke-width="3"/>
+<circle cx="150" cy="54" r="12" fill="none" stroke="#F5F8FA" stroke-width="3"/>
+<circle cx="150" cy="102" r="12" fill="none" stroke="#F5F8FA" stroke-width="3"/>
+<circle cx="150" cy="198" r="12" fill="none" stroke="#F5F8FA" stroke-width="3"/>
+<circle cx="150" cy="246" r="12" fill="none" stroke="#F5F8FA" stroke-width="3"/>
+<circle cx="198" cy="54" r="12" fill="none" stroke="#F5F8FA" stroke-width="3"/>
+<circle cx="198" cy="102" r="12" fill="none" stroke="#F5F8FA" stroke-width="3"/>
+<circle cx="198" cy="150" r="12" fill="none" stroke="#F5F8FA" stroke-width="6"/>
+<circle cx="198" cy="198" r="12" fill="none" stroke="#F5F8FA" stroke-width="3"/>
+<circle cx="198" cy="246" r="12" fill="none" stroke="#F5F8FA" stroke-width="3"/>
+<circle cx="246" cy="102" r="12" fill="none" stroke="#F5F8FA" stroke-width="3"/>
+<circle cx="246" cy="150" r="12" fill="none" stroke="#F5F8FA" stroke-width="6"/>
+<circle cx="246" cy="198" r="12" fill="none" stroke="#F5F8FA" stroke-width="3"/>
+<rect x="142" y="142" width="16" height="16" fill="#F5F8FA"/>
+</svg>
