@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>繭室 · B4-01　白翎 BL-01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090e13;color:#e9edf0;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{margin:0 auto;width:min(95%,1900px);padding:14px 0}header,footer,nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{padding:0 0 14px}
+h1{font-size:20px;font-weight:500;letter-spacing:2px;display:inline;margin-right:18px}
+a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}small,header a,span{color:#97abbf;font-size:13px}
+#frame{display:block;background:#060a0e}#hero{display:block;height:calc(100svh - 152px);width:100%;object-fit:contain;min-height:280px}
+footer{padding-top:10px}nav{justify-content:flex-start;gap:18px}button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;color:#92a2b2}button[aria-current=true]{border-color:#659ffd;color:white}a:hover,button:hover{color:#abd6ff}#caption{display:block;color:#c2cfd9;margin-top:7px;font-size:14px}
+@media(max-width:880px){nav{gap:10px}header small{display:none}#hero{height:calc(100svh - 236px)}body{font-size:14px}}
+</style>
+<main>
+<header><div><h1>繭室　B4-01</h1><small>帝京理工大学　/　数字生命研究所　　地下核心组装车间　/　白翎 BL-01</small></div><div><a href="../设计规范/白翎-BL01-戰姬設計規範/設計規範.html">白翎定稿 ↗</a>　<a href="繭室_設計手冊_白翎定稿版.pdf#page=10">设计手册 PDF ↗</a>　<a href="08_机体标识/标识试排.html">机体标识 ↗</a>　<a href="06_实拍研究/背挂工位_回程校核.html">环轨换位试算 ↗</a></div></header>
+<a id="frame" target="_blank" rel="noopener"><img id="hero" alt=""></a>
+<footer><nav id="shots" aria-label="镜头"></nav><button id="switch" aria-pressed="false" title="空格切换新旧版">查看旧版</button></footer>
+<span id="caption" aria-live="polite"></span>
+</main>
+<script>
+const photos=[["07_实拍镜头/38_白翎_BL-01_装配半身.png","半身比例","BL-01　·　头顶至骨盆底约为 4.1 个头高，头侧与肩部使用同一机号。","07_实拍镜头/36_半身_头肩比例校正.png"],["07_实拍镜头/39_白翎_BL-01_头侧微印.png","头侧微印","墨色双弧校徽和机号落在白色面板内。后脑的弧梁、转轴和蓝色循环管保持外露。","07_实拍镜头/23_后脑舱与颈侧回路_特写.png"],["07_实拍镜头/40_白翎_BL-01_肩部标识与背架.png","背挂与肩标","肩部反白标识落在碳纤维曲面上。背架下接点承重，上接点限制前倾。","07_实拍镜头/24_枕部检修盖与背挂接口.png"],["07_实拍镜头/41_白翎_BL-01_环轨工位.png","环轨工位","B4-01 是工位号，BL-01 是机体编号。送丝和回液设备分居两侧。","07_实拍镜头/22_繭室_环轨工作台全景.png"],["07_实拍镜头/25_肩桥挂束_纤维微距.png","挂束微距","梳齿分开白丝，夹指抓住碳纤维束端。这张不涉及头部，沿用原镜头。",null]],get=id=>document.getElementById(id)
+let pos=0, earlier=false
+function show(num){
+ pos=(num+photos.length)%photos.length
+ const [current,label,description,prior]=photos[pos]
+ if(!prior)earlier=false
+ const file=earlier?prior:current
+ get("switch").hidden=!prior
+ get("switch").textContent=earlier?"返回新版　↺":"对比旧版　↺"
+ get("switch").setAttribute("aria-pressed",earlier)
+ get("hero").alt=label
+ get("frame").href=get("hero").src=file
+ get("caption").textContent=earlier?(pos===0?"上一版　·　同机位，头部较小，未印标识。":"旧版　·　封闭后脑与原始头肩比例"):description
+ Array.from(get("shots").children).forEach((btn,i)=>btn.setAttribute("aria-current",i===pos))
+}
+photos.forEach(([,label],i)=>{let b=document.createElement('button');b.textContent="0"+(i+1)+"　"+label;b.onclick=()=>{earlier=false;show(i)};get("shots").append(b)})
+get("switch").onclick=()=>{earlier=!earlier;show(pos)}
+document.addEventListener("keydown",e=>{if(e.code==="Space" && !e.repeat){e.preventDefault();get("switch").click()}if(e.key==="ArrowRight"||e.key==="ArrowLeft")earlier=false;if(e.key==="ArrowRight")show(pos+1);if(e.key==="ArrowLeft")show(pos-1)})
+show(0)
+</script></html>
