@@ -1,0 +1,52 @@
+@font-face{font-family:Relay;src:url(../字型/DijingRelayTC-SemiBold.ttf)}
+@font-face{font-family:TC;src:url(../字型/NotoSansTC-VF.ttf)}
+*{box-sizing:border-box}
+:root{--ink:#0c1015;--paper:#edf0f1;--ice:#b7c6d4;--rule:#323b46;color-scheme:dark}
+body{margin:0 auto;max-width:1800px;font:450 15px TC,sans-serif;color:var(--paper);background:var(--ink)}
+button,input,a{font:inherit;border:0;background:none;color:inherit;text-decoration:none;cursor:pointer}
+button{padding:0;min-height:44px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
+header,footer,aside,nav,.presets,.fields,.sub,.index button{display:flex;align-items:center;justify-content:space-between}
+header,footer,aside,.fields{margin:0 4.3vw}
+header{height:81px}header img{width:70px}
+nav,.presets{gap:clamp(12px,2vw,38px);color:var(--ice)}
+nav button,.presets button{position:relative}
+[aria-pressed=true],button:hover,a:hover{color:white}
+[aria-pressed=true]:after{position:absolute;content:"";bottom:0;left:1px;right:1px;height:2px;background:currentColor}
+small,#code{font:13px Relay,sans-serif;letter-spacing:.08em}header small,footer{color:var(--ice)}
+#stage{height:clamp(340px,min(56vh,61vw),870px);display:grid;place-items:center;position:relative;overflow:hidden;background:#0b131c}
+#stage::before{content:"";position:absolute;top:38%;transform:translateY(-38%);width:100%;aspect-ratio:3/2;background:url(../場景/L07.png) center/cover no-repeat}
+#stage.black::before,#stage.white::before{display:none}
+#presetlayer{display:none;pointer-events:none}
+#stage.fixed #presetlayer{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+#stage.fixed .titlegroup{visibility:hidden}
+#stage.white.fixed #presetlayer{filter:invert(1)}
+#stage.white,.plate{background:var(--paper);color:var(--ink)}
+#stage.black,.plate.dark{background:#10151d;color:var(--paper)}
+.titlegroup{max-width:95vw;position:relative;transform:translateY(-8%)}
+#spec{display:block;white-space:nowrap;font:5vw/1.23 Relay,sans-serif;min-height:1.23em}
+.sub{letter-spacing:.18em;font-size:clamp(12px,1.3vw,21px);gap:20px;padding:0 .2em}
+#code{font-size:clamp(12px,1.2vw,20px);letter-spacing:.10em}
+aside{min-height:84px;border-bottom:1px solid var(--rule);gap:12px}
+#bg{color:var(--ice)}
+.fields{gap:4vw;padding:24px 0;align-items:center}
+label{flex:1;min-width:0;color:var(--ice);font-size:13px}
+label:first-child{flex:1.5}
+input{display:block;padding:0;margin:8px 0 0;height:32px;accent-color:#dae2e9;width:100%}
+#input{cursor:text;border-bottom:1px solid var(--rule);font:15px TC,sans-serif;color:white;letter-spacing:.04em}
+output{float:right;font:14px Relay,sans-serif}
+.fields a{padding:14px 24px;border:1px solid var(--ice)}
+footer{font-size:13px;padding:24px 0}
+.marks,.film{display:grid;grid-template-columns:30% 70%;min-height:58vh;border-top:1px solid var(--rule)}
+.index{padding:4.3vw}h1{font:400 30px TC,sans-serif}
+.index button{position:relative;width:100%;height:72px;border-bottom:1px solid var(--rule);color:var(--ice)}
+.index button[aria-pressed=true]{color:white}
+.plate{display:grid;place-items:center;min-height:280px}
+.plate img{display:block;width:75%;max-height:46vh;object-fit:contain}
+.plate.mark img{width:28%;min-width:100px}
+.film{background:var(--paper);color:var(--ink);grid-template-columns:40% 60%;align-items:center}
+.intro{padding:6vw}.intro h1{font:clamp(42px,5.1vw,91px)/1.1 Relay,sans-serif;margin:5vh 0 0}
+.intro button{border-bottom:1px solid currentColor;margin-top:5vh}
+.intro button:hover{color:#576778}
+video{width:100%;height:auto;max-height:72vh;display:block}
+@media(max-width:760px){header{height:68px}header small{display:none}header img{width:49px}body{font-size:13px}nav{gap:17px}aside{flex-wrap:wrap;padding:15px 0}.presets{gap:14px}.fields{flex-wrap:wrap;gap:24px}.fields label:first-child{min-width:100%}.fields a{padding:10px;font-size:12px}.marks,.film{grid-template-columns:100%}.index{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.index h1{display:none}.index button{height:56px}.intro{padding:6vw}.intro img{display:none}.intro h1{margin:0}.intro button{margin:0}footer{font-size:12px}.sub{font-size:11px}#stage{height:62vw}.presets{flex-wrap:wrap;justify-content:flex-start;gap:5px 16px}}

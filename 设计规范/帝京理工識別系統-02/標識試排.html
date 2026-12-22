@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIT　帝京理工｜標識試排</title>
+<link rel="stylesheet" href="介面/specimen.css">
+</head>
+<body>
+<header>
+  <img src="單位識別/DIT-縮寫-反白.svg" alt="DIT">
+  <nav aria-label="標識展示">
+    <button data-screen="type" aria-pressed="true">字標試排</button>
+    <button data-screen="marks" aria-pressed="false">單位標識</button>
+    <button data-screen="link" aria-pressed="false">光纖接入</button>
+  </nav>
+  <small>DESIGN ARCHIVE　02</small>
+</header>
+<main>
+<section id="type">
+  <div id="stage" class="fixed">
+    <img id="presetlayer" src="玻璃字標/L07-全幅定位.svg" alt="ELECTRO OPTICS 光電實驗室 L07">
+    <div class="titlegroup">
+      <span id="spec">ELECTRO OPTICS</span>
+      <div class="sub"><span id="sub">光電實驗室</span><span id="code">L07</span></div>
+    </div>
+  </div>
+  <aside>
+    <div class="presets" aria-label="試排範例">
+      <button data-preset="0" aria-pressed="false">帝京理工</button>
+      <button data-preset="1" aria-pressed="true">光電實驗室</button>
+      <button data-preset="2" aria-pressed="false">帝京重工</button>
+      <button data-preset="3" aria-pressed="false">核心組裝廠</button>
+      <button data-preset="4" aria-pressed="false">光電學院</button>
+      <button data-preset="5" aria-pressed="false">光纖介面</button>
+    </div>
+    <button id="bg">背景　/　冷光玻璃</button>
+  </aside>
+  <div class="fields">
+    <label>文字<input id="input" maxlength="38" value="ELECTRO OPTICS" spellcheck="false"></label>
+    <label>字級上限 <output id="scale"></output><input type="range" min="35" max="156" id="size" value="74"></label>
+    <label>字距 <output id="gap"></output><input type="range" min="0" max="22" step=".01" id="spacing" value="3.51"></label>
+    <a href="字型/DijingRelayTC-SemiBold.ttf" download>下載字型　↓</a>
+  </div>
+</section>
+<section id="marks" hidden>
+  <div class="marks">
+    <div class="index">
+      <h1>單位識別</h1>
+      <button data-unit="0" aria-pressed="true">帝京理工　<small>DIT</small></button>
+      <button data-unit="1" aria-pressed="false">光電學院　<small>SOE</small></button>
+      <button data-unit="2" aria-pressed="false">光電實驗室　<small>L07</small></button>
+      <button data-unit="3" aria-pressed="false">帝京重工　<small>DHI</small></button>
+    </div>
+    <div class="plate"><img id="lockup" src="單位識別/DIT-中英組合-墨色.svg" alt="帝京理工組合標誌"></div>
+  </div>
+  <aside>
+    <div class="presets"><button id="symbol" aria-pressed="false">獨立標記</button><button id="invert" aria-pressed="false">切換反白</button></div>
+    <a id="download" href="單位識別/DIT-中英組合-墨色.svg" download>下載 SVG　↓</a>
+  </aside>
+</section>
+<section id="link" hidden>
+  <div class="film">
+    <div class="intro">
+      <img src="裝備標識/短幅標記-墨色.svg" alt="" width="56">
+      <h1>OPTICAL<br>LINK</h1>
+      <p>光電實驗室　／　光纖接入</p>
+      <button id="replay">重新播放　↻</button>
+    </div>
+    <video src="動效/DIT-光纖接入.mp4" preload="none" controls playsinline muted poster="動效/frame224.png" aria-label="光纖接入動態校標"></video>
+  </div>
+  <aside><small>08 s　/　30 fps</small><a href="動效/DIT-光纖接入.mp4" download>下載 MP4　↓</a></aside>
+</section>
+</main>
+<footer><span>帝京理工　／　視覺識別提案</span><a href="帝京理工｜字體與標識 02.pdf">設計圖冊　↗</a></footer>
+<script src="介面/specimen.js"></script>
+</body>
+</html>

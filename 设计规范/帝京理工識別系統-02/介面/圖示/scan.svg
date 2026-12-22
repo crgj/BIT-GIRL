@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img">
+<title>掃描</title>
+<path d="M3 9L3 3L9 3" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M15 3L21 3L21 9" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M21 15L21 21L15 21" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M9 21L3 21L3 15" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M5 12L19 12" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>

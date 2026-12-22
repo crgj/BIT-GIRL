@@ -1,0 +1,64 @@
+{
+  "layout": {
+    "canvas": [
+      1200,
+      800
+    ],
+    "ink": "#FBFCFD",
+    "font": "Dijing Relay TC",
+    "primary_size": 74,
+    "tracking": 2.6,
+    "primary_baseline": 352,
+    "chinese_size": 21,
+    "chinese_tracking": 3,
+    "chinese_baseline": 396,
+    "code_size": 20,
+    "code_tracking": 2.3,
+    "code_baseline": 395,
+    "max_width": 912
+  },
+  "examples": [
+    {
+      "id": "L07",
+      "zh": "光電實驗室",
+      "en": "ELECTRO OPTICS",
+      "width": 688.6999999999999,
+      "x": 255.65000000000003
+    },
+    {
+      "id": "DIT",
+      "zh": "帝京理工",
+      "en": "DIJING TECH",
+      "width": 493.68,
+      "x": 353.15999999999997
+    },
+    {
+      "id": "SOE",
+      "zh": "光電學院",
+      "en": "OPTOELECTRONICS",
+      "width": 777.8799999999999,
+      "x": 211.06000000000006
+    },
+    {
+      "id": "DHI",
+      "zh": "帝京重工",
+      "en": "HEAVY INDUSTRIES",
+      "width": 759.02,
+      "x": 220.49
+    },
+    {
+      "id": "H04",
+      "zh": "核心組裝廠",
+      "en": "CORE ASSEMBLY",
+      "width": 677.7379999999999,
+      "x": 261.13100000000003
+    },
+    {
+      "id": "B02",
+      "zh": "光纖介面",
+      "en": "OPTICAL LINK",
+      "width": 544.9720000000001,
+      "x": 327.51399999999995
+    }
+  ]
+}
