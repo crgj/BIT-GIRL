@@ -34,7 +34,7 @@ export class Actor{
    const sizes=this.meta.lights.map(l=>new T.Vector2(...l.size).multiplyScalar(.5))
    const radiance=this.meta.lights.map(l=>new T.Vector3(...l.color).multiplyScalar(l.power))
    const vecs=()=>this.meta.lights.map(()=>new T.Vector3())
-   this.u={modes:{value:null},shellShift:{value:new T.Vector3()},workGrade:{value:0},qReal:{value:rig.real},qDual:{value:rig.dual},finish:{value:0},flow:{value:0},
+   this.u={modes:{value:null},shellShift:{value:new T.Vector3()},workGrade:{value:0},qReal:{value:rig.real},qDual:{value:rig.dual},finish:{value:0},reveal:{value:1},spot:{value:new T.Vector4(0,0,1,0)},flow:{value:0},
     twill:{value:twill},normalTex:{value:normalTex},lampColor:{value:radiance},
     halfSize:{value:sizes},lamp:{value:rig.lightPositions},across:{value:vecs()},upLamp:{value:vecs()}}
    this.attach('motion',await first)
@@ -93,8 +93,10 @@ export class Actor{
    }
    this.dirty=true
  }
+ get white(){return this.u.finish.value===1}
  finish(index){
    this.u.finish.value=index
+   this.u.reveal.value=index===1?0:1
    for(const mat of this.materials.values())mat.wireframe=index===2
    this.dirty=true
  }

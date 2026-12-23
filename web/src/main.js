@@ -179,7 +179,7 @@ function selected(e){
    if(/指|掌壳|灵巧手/.test(name))return [1,6,'灵巧手']
    if(/肩轴|肘关节|前臂/.test(name))return [1,7,'肩肘']
    if(/颈轴|面甲|枕架/.test(name))return [1,2,'颈轴']
-   if(/白翎|肩轴|肘关节|前臂|灵巧手/.test(name))return [1,1,name]
+   if(/机体|肩轴|肘关节|前臂|灵巧手/.test(name))return [1,1,name]
    if(/辅助照明/.test(name))return [2,8,name]
    if(/检测相机|影像监视器/.test(name))return [2,0,name]
    if(/背挂|背部悬臂/.test(name))return [2,3,'背挂托盘']

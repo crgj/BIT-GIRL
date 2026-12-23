@@ -1,3 +1,4 @@
+import {materialPreview} from './preview.js'
 import {Studio} from './studio.js'
 import {icon} from './icons.js'
 import data from '../../assets/v4/scene.json' with {type:'json'}
@@ -9,6 +10,8 @@ const body=document.body
 const two=x=>String(x).padStart(2,'0')
 const press=(el,ok)=>el.setAttribute('aria-pressed',String(ok))
 let stage,playing=false,loop=true,speed=1,frame=0,mode='follow',complete,quality='auto',request=0,ready=false,timer
+const revealSeconds=2.64
+let ignition=null,preview
 let last=0,shown=-1,flowRate=1
 function message(text){
  clearTimeout(timer);$('#toast').hidden=false;$('#toast').textContent=text
@@ -69,6 +72,7 @@ function toggle(on){
 }
 function setMode(value){
  if(!ready)return
+ if(value==='compare')clean(false)
  mode=value;body.dataset.mode=value
  stage.image.matchPlate.value=mode==='compare'
  for(const b of all('nav button'))press(b,b.id===mode)
@@ -120,6 +124,15 @@ function tick(now){
     }
     if(before!==Math.floor(frame)){stage.dirty=true;transport()}
  }
+ if(ignition!==null){
+    const phase=Math.max(0,Math.min(1,(now-ignition.started)/(revealSeconds*1000)))
+    stage.u.reveal.value=phase
+    if(!playing)stage.liquidTime=(stage.liquidTime??frame/fps*flowRate)+Math.max(0,phase-ignition.previous)*revealSeconds*flowRate
+    ignition.previous=phase
+    stage.dirty=true
+    if(phase===1)ignition=null
+ }
+ preview.update(now)
  if(stage.dirty)stage.render(Math.min(total-1,Math.floor(frame)),false)
  requestAnimationFrame(tick)
 }
@@ -145,7 +158,11 @@ function detach(){
  if(mode!=='free')setMode('free')
  for(const b of all('[data-view]'))press(b,false)
 }
-viewport.addEventListener('pointerdown',detach,true)
+let pressPoint
+viewport.addEventListener('pointerdown',e=>{
+ pressPoint={x:e.clientX,y:e.clientY,mode}
+ detach()
+},true)
 viewport.addEventListener('wheel',detach,{capture:true,passive:true})
 viewport.addEventListener('dblclick',()=>setMode('follow'))
 $('#edit').onclick=()=>{$('#panel').hidden=false}
@@ -164,7 +181,21 @@ $('#capture').onclick=()=>{
 }
 function panels(){
  const modes=all('#finish button')
- modes.forEach((b,i)=>b.onclick=()=>{stage.finish(i);modes.forEach(k=>press(k,k===b))})
+ const coat=$('#coat')
+ modes.forEach((b,i)=>b.onclick=()=>{
+    const white=stage.white
+    const animate=i===0&&white&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+    ignition=animate?{started:performance.now(),previous:0}:null
+    preview.clear()
+    stage.finish(i)
+    body.classList.toggle('white',i===1)
+    if(animate)stage.u.reveal.value=0
+    modes.forEach(k=>press(k,k===b))
+    coat.title=i===1?'显现材质':'切到白模'
+    coat.setAttribute('aria-label',coat.title)
+    coat.toggleAttribute('data-white',i===1)
+ })
+ coat.onclick=()=>modes[stage.white?0:1].click()
  for(const [key,label] of Object.entries({head:'头部',body:'躯干与肩壳',hands:'双手',fibres:'肌束与接头',circuit:'循环管路',liner:'透光内衬'})){
    const el=document.createElement('label')
    el.innerHTML='<input type="checkbox" checked data-part="'+key+'">'+label
@@ -197,9 +228,23 @@ function panels(){
    modes[0].click()
  }
 }
+function clean(on){
+ if(!ready||(mode==='compare'&&on))return
+ body.classList.toggle('clean',on)
+ press($('#clean'),on)
+ $('#panel').hidden=true
+ stage.resize()
+}
+$('#clean').onclick=()=>clean(true)
+viewport.addEventListener('click',e=>{
+ if(!pressPoint||!body.classList.contains('clean')||Math.hypot(e.clientX-pressPoint.x,e.clientY-pressPoint.y)>=5)return
+ if(mode!==pressPoint.mode)setMode(pressPoint.mode)
+ clean(false)
+})
 window.addEventListener('keydown',e=>{
  if(!ready||e.ctrlKey||e.metaKey||e.altKey)return
- if(e.key==='Escape')$('#panel').hidden=true
+ if(e.key==='Escape')clean(false)
+ if(e.code==='KeyH')clean(!body.classList.contains('clean'))
  if(e.code==='Space'){e.preventDefault();toggle(!playing);return}
  if(e.target.matches('input,select'))return
  if(e.code==='ArrowRight'||e.code==='ArrowLeft'){e.preventDefault();toggle(false);seek(frame+(e.code==='ArrowRight'?1:-1))}
@@ -213,6 +258,7 @@ async function start(){
    transport()
    stage=new Studio(viewport,data)
    await stage.open()
+   preview=materialPreview(stage)
    ready=true;panels();useLevel('motion');setMode('follow')
    stage.render(frame,false)
    $('#loading').hidden=true

@@ -11,7 +11,7 @@ const pitch=new T.Vector3(1,0,0),tilt=new T.Quaternion()
 
 export function buildRobot(parent){
  const base=new T.Group()
- base.name='白翎 BL-01'
+ base.name='BL-01'
  base.rotation.y=22*rad
  parent.add(base)
  // Blender uses Z up in metres. B4 uses Y up in millimetres.
@@ -30,8 +30,8 @@ export function buildRobot(parent){
    base.add(mesh);targets.push({mesh,bone,offset})
  }
  locator('面甲','head',108,.098)
- locator('白翎胸架','thorax',158,.05)
- locator('白翎腰架','pelvis',146)
+ locator('机体胸架','thorax',158,.05)
+ locator('机体腰架','pelvis',146)
  for(const s of ['R','L']){
    locator('灵巧手','hand.'+s,87,.087)
    locator('肘关节','forearm.'+s,56)

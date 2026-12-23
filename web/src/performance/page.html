@@ -2,15 +2,16 @@
 <html lang="zh-Hans"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10151c">
-<title>白翎 BL-01　·　数字生命研究所</title>
+<title>帝京理工大学 · 虚拟生命研究中心 · 动作预览</title>
 <style>/*CSS*/</style></head>
 <body>
 <header>
- <div class="brand"><img src="assets/crest.svg" alt=""><div>帝京理工大学<small>DIJING INSTITUTE OF TECHNOLOGY</small></div><i></i><span>数字生命研究所</span></div>
+ <div class="brand"><img src="assets/crest.svg" alt="帝京理工大学"><h1>帝京理工大学<small>虚拟生命研究中心</small></h1></div>
  <nav aria-label="观察模式">
   <button id="follow" aria-pressed="true">动作预览</button><button id="free" aria-pressed="false">自由观察</button><button id="compare" aria-pressed="false">原片对照</button>
  </nav>
  <div class="tools"><a href="index.html" title="进入 V4 组装车间">组装车间 <i data-icon="arrow"></i></a><i class="divider"></i>
+  <button id="clean" title="纯净展示 H" aria-label="纯净展示" aria-pressed="false" data-icon="clean"></button>
   <button id="capture" title="保存三维渲染 PNG" aria-label="保存三维渲染 PNG" data-icon="camera"></button>
   <button id="full" title="全屏 F" aria-label="切换全屏" data-icon="expand"></button>
  </div>
@@ -19,12 +20,10 @@
  <section id="stage">
    <div id="viewport"></div>
    <video id="movie" src="assets/v4/BL01.mp4" muted playsinline preload="metadata" hidden></video>
-   <section class="identity"><div class="tag"><b></b> BIONIC SYSTEMS <i></i> V4</div>
-     <h1>白翎 <em>BL-01</em></h1><div class="sub">仿生机器人<span></span>动作研究</div>
-   </section>
    <div class="pairTitle"><span>THREE.JS　实时渲染</span><span>BLENDER　原片</span></div>
    <div class="rail" aria-label="视图工具">
      <button id="edit" title="模型与关节" aria-label="模型与关节" data-icon="sliders"></button>
+     <button id="coat" title="切到白模" aria-label="切到白模" data-icon="coat"></button>
      <button id="home" title="完整机体 R" aria-label="完整机体" data-icon="focus"></button>
      <button id="zoomIn" title="放大" aria-label="放大" data-icon="plus"></button>
      <button id="zoomOut" title="缩小" aria-label="缩小" data-icon="minus"></button>
@@ -47,7 +46,7 @@
    <div id="status"><i></i><span id="live">实时渲染</span><b></b><span id="faces"></span></div>
    <div id="tip"><i data-icon="orbit"></i> 拖动旋转　滚轮缩放</div>
    <div id="toast" aria-live="polite" hidden></div>
-   <div id="loading"><img src="assets/crest.svg" alt=""><b>白翎　BL-01</b><progress></progress><span id="step">正在加载模型与动作</span></div>
+   <div id="loading"><img src="assets/crest.svg" alt=""><b>帝京理工大学<small>虚拟生命研究中心</small></b><progress></progress><span id="step">正在加载模型与动作</span></div>
  </section>
  <footer>
    <div id="transport">

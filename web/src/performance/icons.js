@@ -1,4 +1,6 @@
 const shapes={
+ coat:'M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5V15',
+ clean:'M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
  arrow:'M6 18 18 6M7 6h11v11',
  camera:'M2 8h4l2.5-3h7L18 8h4v12H2Z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
  expand:'M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6',

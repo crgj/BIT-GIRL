@@ -62,7 +62,10 @@ uniform int kind,finish;
 uniform sampler2D normalTex,twill;
 uniform vec3 lamp[8],lampColor[8],across[8],upLamp[8];
 uniform vec2 halfSize[8];
-uniform float flow;
+uniform float flow,reveal;
+#ifndef WORKSHOP
+uniform vec4 spot; // centre and radius in framebuffer pixels, expansion phase
+#endif
 #ifdef VESSEL
 varying vec4 course;
 #endif
@@ -188,7 +191,43 @@ void main(){
  }
  if(kind>=3&&kind<=6)base=mix(base,vec3(.36,.38,.44),smoothstep(.30,.76,seed));
  if(kind==2||kind==7||kind==14)base=mix(base,vec3(.015,.016,.02),smoothstep(.31,.75,fields.z));
- if(finish==1){base=vec3(.46,.5,.57);rough=.51;gloss=.12;alpha=1.;emit=vec3(0.);}
+ // The ignition front follows the undeformed body. Vessels lead the fibre and shell fronts.
+ float arc=0., ion=0., coverage=finish==1?0.:1.;
+ #ifndef WORKSHOP
+ if(finish==0 && reveal<1.){
+    float r=length((bind-vec3(0.,-.045,.65))*vec3(.61,.54,1.));
+    float spread=.044*noise3(bind*24.)+.018*noise3(bind*98.);
+    float delay=kind==8||kind==10?-.055:kind==1?.026:kind==3?.013:0.;
+    float d=mix(-.126,.79,reveal)-r+spread+delay;
+    coverage=smoothstep(-.012,.031,d);
+    float speck=noise3(bind*vec3(410.,410.,565.));
+    float tracer=smoothstep(.54,.87,speck)*exp(-abs(d+.03)*24.);
+    float contour=exp(-abs(d)*172.)+.34*exp(-abs(d-.03)*310.);
+    arc=(contour+tracer*2.6)*(.46+.54*edge+.5*speck);
+    ion=exp(-abs(d)*31.)*(.44+edge+.5*speck);
+ }else if(finish==1 && spot.w>0.){
+    // Only shade fragments of the actual model. Distort the boundary at two
+    // scales, leaving a fully resolved centre and a soft falloff into clay.
+    vec2 uv=(gl_FragCoord.xy-spot.xy)/spot.z;
+    float radius=length(uv);
+    if(radius<1.22){
+       float warp=.38*(noise3(vec3(uv*3.4,spot.w))-.5)
+                 +.16*(noise3(vec3(uv*8.7,spot.w*1.6))-.5);
+       float d=radius+warp*smoothstep(.22,.72,radius);
+       coverage=smoothstep(0.,.72,spot.w)*(1.-smoothstep(.30,.94,d));
+       float ice=smoothstep(.54,.89,noise3(bind*485.));
+       float band=exp(-abs(d-.71)*14.)*spot.w;
+       arc=band*(.034+.56*ice);
+       ion=band*(.24+.41*edge);
+    }
+ }
+ #endif
+ if(coverage<1.){
+    base=mix(vec3(.46,.50,.57),base,coverage);
+    rough=mix(.51,rough,coverage);gloss=mix(.12,gloss,coverage);
+    alpha=mix(1.,alpha,coverage);emit*=coverage;
+ }
+ emit+=vec3(.11,1.17,3.6)*arc+vec3(.012,.12,.52)*ion;
  if(finish==2){base=vec3(.023,.052,.083);rough=.48;gloss=.09;alpha=1.;emit=vec3(.015,.022,.038);}
  vec3 R=reflect(-V,N);
  vec3 light=vec3(.182,.193,.226)*(.74+.21*N.z);
@@ -219,6 +258,7 @@ void main(){
  c+=edge*(.008+.041*base)*(.27+.73*ao);
  if(kind==8)alpha+=min(.75,.3*length(spec*.041));
  gl_FragColor=vec4(filmic(c),clamp(alpha,0.,1.));
+ gl_FragColor.rgb+=arc*vec3(.25,.54,.78)+ion*vec3(0.,.045,.16);
  #ifdef WORKSHOP
  if(workGrade>0.)gl_FragColor.rgb=c*workGrade;
  #endif

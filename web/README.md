@@ -1,6 +1,6 @@
 # 白翎 BL-01 · Three.js V4
 
-帝京理工大学　数字生命研究所　地下核心组装车间 B4-01
+帝京理工大学　虚拟生命研究中心　地下核心组装车间 B4-01
 
 使用支持 WebGL 2 的 Edge 或 Chrome 打开[组装车间](index.html)或[动作预览](motion.html)。离线使用时保留同级 assets 文件夹及三个 HTML 入口。浏览器若禁用了本地脚本，可在 web 目录运行 `npm start`，访问 [本机页面](http://127.0.0.1:4173/)。
 
@@ -19,6 +19,8 @@
 在已安装依赖的 web 目录执行 `node tools/record-motion.mjs` 可按 24 fps 重录，需要 Edge、FFmpeg 和 WebGL 2。脚本按帧驱动页面时间并加上触点标记，录制结果用于展示操作，不衡量实时帧率。
 
 ## 观察动作
+
+[进入动作预览](https://crgj.github.io/BIT-GIRL/motion.html)。右侧立方体按钮切换白模和材质。白模下把鼠标移到机体表面可局部查看材质，移开会自动还原。再点一次立方体，冰蓝色波纹从胸口扩散到全身。已开启系统减少动态效果时直接切换。触摸屏可使用按钮切换整机材质，拖动手势用于旋转。按 H 隐藏界面，单击画面或按 Esc 恢复。
 
 ![同一帧的实时模型与原片](checks/v4/compare.png)
 
@@ -50,6 +52,7 @@ Blender 动作工程提供 86 组网格、4,624,448 个源顶点、48 根骨骼�
 npm ci
 npm run build
 npm test
+node tools/check-materials.mjs
 npm run verify:rig -- --gpu
 npm run check
 npm run check:dance
